@@ -69,6 +69,7 @@ const seedDatabase = async () => {
         ],
         careerOpportunities: ['Software Engineer', 'Web Developer', 'App Developer', 'IT Consultant']
       },
+      /*
       {
         name: 'B.Sc Computer Science',
         code: 'BSC001',
@@ -84,6 +85,8 @@ const seedDatabase = async () => {
         ],
         careerOpportunities: ['Software Developer', 'Data Scientist', 'System Architect', 'Research Scientist']
       },
+      */
+      /*
       {
         name: 'M.Sc Computer Science',
         code: 'MSC001',
@@ -99,6 +102,8 @@ const seedDatabase = async () => {
         ],
         careerOpportunities: ['Data Scientist', 'ML Engineer', 'Research Scientist', 'Professor']
       },
+      */
+      /*
       {
         name: 'MA (Master of Arts) - Computer Applications',
         code: 'MA001',
@@ -114,6 +119,7 @@ const seedDatabase = async () => {
         ],
         careerOpportunities: ['IT Manager', 'Business Analyst', 'Digital Marketer', 'Project Manager']
       },
+      */
       {
         name: 'ADCA (Advanced Diploma in Computer Applications)',
         code: 'ADCA001',
@@ -159,6 +165,7 @@ const seedDatabase = async () => {
         ],
         careerOpportunities: ['Programmer', 'Software Developer', 'Backend Developer', 'System Programmer']
       },
+      /*
       {
         name: 'Web Development',
         code: 'WEB001',
@@ -174,6 +181,8 @@ const seedDatabase = async () => {
         ],
         careerOpportunities: ['Frontend Developer', 'Full Stack Developer', 'Web Designer', 'Freelancer']
       },
+      */
+      /*
       {
         name: 'Graphic Design',
         code: 'GRAPHIC001',
@@ -189,18 +198,20 @@ const seedDatabase = async () => {
         ],
         careerOpportunities: ['Graphic Designer', 'UI Designer', 'Brand Designer', 'Print Designer']
       }
+      */
     ]);
     console.log(`Seeded ${courses.length} courses`);
 
     // Seed Notifications
     const notifications = await Notification.insertMany([
       {
-        title: 'Admissions Open for 2024-25',
-        message: 'Admissions are now open for the new academic session. Register early to avail discounts.',
+        title: 'Admissions Open for 2026-27',
+        message: 'Admissions are now open for the 2026-27 academic session. Register early to avail discounts.',
         type: 'announcement',
         priority: 'high',
         targetAudience: 'all'
-      },
+      }
+      /*,
       {
         title: 'New Batch Starting - Web Development',
         message: 'A new batch for Web Development course will start from July 1, 2024. Limited seats available.',
@@ -223,6 +234,7 @@ const seedDatabase = async () => {
         priority: 'high',
         targetAudience: 'students'
       }
+      */
     ]);
     console.log(`Seeded ${notifications.length} notifications`);
 
@@ -275,13 +287,13 @@ const seedDatabase = async () => {
         title: 'Modern Classroom',
         description: 'Air-conditioned classroom with projector and smart board.',
         category: 'classroom',
-        imageUrl: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800'
+        imageUrl: 'https://images.jdmagicbox.com/v2/comp/surajpur/m1/9999p7775.7775.240210063126.y6m1/catalogue/shree-sai-computer-education-wakeel-colony-surajpur-eflpdw6iqw.jpg'
       },
       {
         title: 'Computer Lab',
         description: 'State-of-the-art computer lab with 50 systems.',
         category: 'lab',
-        imageUrl: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800'
+        imageUrl: 'https://images.jdmagicbox.com/v2/comp/surajpur/m1/9999p7775.7775.240210063126.y6m1/catalogue/shree-sai-computer-education-wakeel-colony-surajpur-9l0smlx2hi.jpg'
       },
       {
         title: 'Web Development Workshop',
@@ -291,10 +303,11 @@ const seedDatabase = async () => {
       },
       {
         title: 'Institute Building',
-        description: 'Front view of Shree Sai Computer Education.',
+        description: 'Front view of Shri Sai Computer Education.',
         category: 'institute',
-        imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800'
-      },
+        imageUrl: 'https://images.jdmagicbox.com/v2/comp/surajpur/m1/9999p7775.7775.240210063126.y6m1/catalogue/shree-sai-computer-education-wakeel-colony-surajpur-01tnmj108y.jpg'
+      }
+      /*,
       {
         title: 'Award Ceremony 2023',
         description: 'Students receiving excellence awards.',
@@ -307,6 +320,7 @@ const seedDatabase = async () => {
         category: 'classroom',
         imageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800'
       }
+      */
     ]);
     console.log(`Seeded ${gallery.length} gallery items`);
 

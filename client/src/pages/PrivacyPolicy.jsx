@@ -30,7 +30,7 @@ const PrivacyPolicy = () => {
                 Introduction
               </h2>
               <p className="text-gray-600 leading-relaxed">
-                Shree Sai Computer Education ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website shreesaicomputereducation.com and use our services.
+                Shri Sai Computer Education ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website shreesaicomputereducation.com and use our services.
               </p>
             </div>
 
@@ -114,9 +114,9 @@ const PrivacyPolicy = () => {
                 If you have any questions about this Privacy Policy, please contact us:
               </p>
               <div className="space-y-2 text-gray-700">
-                <p><strong>Email:</strong> info@shreesaicomputer.com</p>
+                <p><strong>Email:</strong> shrisaicomputer234@gmail.com</p>
                 <p><strong>Phone:</strong> +91 9340099523</p>
-                <p><strong>Address:</strong> Shree Sai Computer Education, Bhaiyathan Road Surajpur, Infront of Shyam Bhandar, Chhattisgarh - 497229</p>
+                <p><strong>Address:</strong> Shri Sai Computer Education, Bhaiyathan Road Surajpur, Infront of Shyam Bhandar, Chhattisgarh - 497229</p>
               </div>
             </div>
           </div>

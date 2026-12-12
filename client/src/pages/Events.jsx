@@ -87,7 +87,7 @@ const Events = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <h1 className="text-5xl font-bold mb-4">Events & Activities</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Events & Activities</h1>
             <p className="text-xl text-blue-100 max-w-2xl mx-auto">
               Participate in seminars, workshops, and various activities to enhance your learning
             </p>
@@ -116,7 +116,7 @@ const Events = () => {
                 >
                   {/* Event Header */}
                   <div className={`p-6 ${getEventTypeColor(event.type)}`}>
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                       <span className={`px-3 py-1 rounded-full text-sm font-medium capitalize ${getEventTypeColor(event.type)}`}>
                         {event.type}
                       </span>
@@ -124,7 +124,7 @@ const Events = () => {
                         <span className="bg-white/50 px-2 py-1 rounded text-xs">Registration Required</span>
                       )}
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{event.title}</h3>
+                    <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">{event.title}</h3>
                   </div>
 
                   {/* Event Body */}

@@ -30,6 +30,7 @@ const Courses = () => {
     if (course.imageUrl) return course.imageUrl;
     const name = (course.name || '').toUpperCase();
     
+    if (name.includes('ADCA')) return '/assests/Course_Advertising/adca.jpeg';
     if (name.includes('DCA') && !name.includes('PGDCA') && !name.includes('ADCA')) return '/assests/forDCA.png';
     if (name.includes('PGDCA')) return '/assests/forPGDCA.png';
     if (name.includes('BCA')) return '/assests/forBCA.png';
@@ -62,7 +63,7 @@ const Courses = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <h1 className="text-5xl font-bold mb-4">Our Courses</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Courses</h1>
             <p className="text-xl text-blue-100 max-w-2xl mx-auto">
               Explore our comprehensive range of computer courses designed for every skill level
             </p>

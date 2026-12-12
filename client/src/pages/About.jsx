@@ -12,7 +12,7 @@ const About = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <h1 className="text-5xl font-bold mb-4">About Us</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">About Us</h1>
             <p className="text-xl text-blue-100 max-w-2xl mx-auto">
               Learn about our journey, mission, and commitment to excellence in computer education
             </p>
@@ -32,7 +32,7 @@ const About = () => {
               <h2 className="section-title">Our History</h2>
               <div className="space-y-4 text-gray-600 leading-relaxed">
                 <p>
-                  Shree Sai Computer Education was established in 2009 with a vision to provide quality
+                  Shri Sai Computer Education was established in 2009 with a vision to provide quality
                   computer education to students from all walks of life. What started as a small training center
                   with just 10 computers has now grown into a premier institute with state-of-the-art facilities.
                 </p>
@@ -54,21 +54,21 @@ const About = () => {
               className="bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-2xl"
             >
               <div className="grid grid-cols-2 gap-6">
-                <div className="bg-white p-6 rounded-xl shadow-lg text-center">
-                  <div className="text-4xl font-bold text-blue-600 mb-2">15+</div>
-                  <div className="text-gray-600">Years of Excellence</div>
+                <div className="bg-white p-4 sm:p-6 rounded-xl shadow-lg text-center">
+                  <div className="text-2xl sm:text-4xl font-bold text-blue-600 mb-2">15+</div>
+                  <div className="text-gray-600 text-xs sm:text-base">Years of Excellence</div>
                 </div>
-                <div className="bg-white p-6 rounded-xl shadow-lg text-center">
-                  <div className="text-4xl font-bold text-blue-600 mb-2">5000+</div>
-                  <div className="text-gray-600">Students Trained</div>
+                <div className="bg-white p-4 sm:p-6 rounded-xl shadow-lg text-center">
+                  <div className="text-2xl sm:text-4xl font-bold text-blue-600 mb-2">5000+</div>
+                  <div className="text-gray-600 text-xs sm:text-base">Students Trained</div>
                 </div>
-                <div className="bg-white p-6 rounded-xl shadow-lg text-center">
-                  <div className="text-4xl font-bold text-blue-600 mb-2">95%</div>
-                  <div className="text-gray-600">Placement Rate</div>
+                <div className="bg-white p-4 sm:p-6 rounded-xl shadow-lg text-center">
+                  <div className="text-2xl sm:text-4xl font-bold text-blue-600 mb-2">95%</div>
+                  <div className="text-gray-600 text-xs sm:text-base">Placement Rate</div>
                 </div>
-                <div className="bg-white p-6 rounded-xl shadow-lg text-center">
-                  <div className="text-4xl font-bold text-blue-600 mb-2">50+</div>
-                  <div className="text-gray-600">Expert Faculty</div>
+                <div className="bg-white p-4 sm:p-6 rounded-xl shadow-lg text-center">
+                  <div className="text-2xl sm:text-4xl font-bold text-blue-600 mb-2">50+</div>
+                  <div className="text-gray-600 text-xs sm:text-base">Expert Faculty</div>
                 </div>
               </div>
             </motion.div>
@@ -130,7 +130,7 @@ const About = () => {
               <div className="md:col-span-1">
                 <div className="w-48 h-48 bg-white/20 rounded-full mx-auto flex items-center justify-center overflow-hidden">
                   <img
-                    src="/assests/vishal.png"
+                    src="/assests/director/photo.png"
                     alt="Director"
                     className="w-full h-full object-cover"
                   />
@@ -139,7 +139,7 @@ const About = () => {
               <div className="md:col-span-2">
                 <h3 className="text-2xl font-bold mb-4">Director's Message</h3>
                 <p className="text-blue-100 leading-relaxed mb-6">
-                  "Welcome to Shree Sai Computer Education. Our institute has been a beacon of quality
+                  "Welcome to Shri Sai Computer Education. Our institute has been a beacon of quality
                   computer education for over 15 years. We believe that every student has the potential to
                   excel given the right guidance and resources. Our dedicated faculty and industry-aligned
                   curriculum ensure that our students are well-prepared for the challenges of the IT industry."
@@ -155,7 +155,7 @@ const About = () => {
                   </div>
                   <div>
                     <div className="font-semibold text-lg">Director</div>
-                    <div className="text-blue-200">Shree Sai Computer Education</div>
+                    <div className="text-blue-200">Shri Sai Computer Education</div>
                   </div>
                 </div>
               </div>
@@ -164,7 +164,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* Guest Lectures Section */}
+      {/* Guest Lectures Section (hidden)
       <section className="section bg-gradient-to-br from-blue-50 via-white to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -235,8 +235,9 @@ const About = () => {
           </div>
         </div>
       </section>
+      */}
 
-      {/* Alumni Mentors Section */}
+      {/* Alumni Mentors Section (hidden)
       <section className="section bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -305,8 +306,9 @@ const About = () => {
           </div>
         </div>
       </section>
+      */}
 
-      {/* Student Counselors Section */}
+      {/* Student Counselors Section (hidden)
       <section className="section bg-gradient-to-br from-purple-50 via-white to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -377,6 +379,7 @@ const About = () => {
           </div>
         </div>
       </section>
+      */}
 
       {/* Faculty */}
       <section className="section bg-gradient-to-br from-blue-50 to-white">
@@ -390,10 +393,10 @@ const About = () => {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               { name: 'Mrs. Devmati', role: 'Senior Faculty - All Rounder', exp: '10 Years', photo: '/assests/Devmati_profile.png' },
-              { name: 'Miss Talat Fatima', role: 'Faculty - All Rounder', exp: '5 Years', photo: '/assests/teachers_facilitys.png' },
+              { name: 'Miss Talat Fatima', role: 'Faculty - All Rounder', exp: '5 Years', photo: '/assests/talat_mam.png' },
               { name: 'Miss Sangeeta Sahu', role: 'Faculty - Lab Assistant', exp: '3 Years', photo: '/assests/Sangeeta_profile.png' },
-              { name: 'Mr. Vishal Singh', role: 'Faculty - Programming', exp: '3 Years', photo: '/assests/Vishal_profile.png' },
-              { name: 'Miss Priya Sahu', role: 'Faculty - Lab Assistant', exp: '2 Years', photo: '/assests/teachers_facilitys.png' },
+              // { name: 'Mr. Vishal Singh', role: 'Faculty - Programming', exp: '3 Years', photo: '/assests/Vishal_profile.png' },
+              // { name: 'Miss Priya Sahu', role: 'Faculty - Lab Assistant', exp: '2 Years', photo: '/assests/teachers_facilitys.png' },
               //  { name: 'Neha Gupta', role: 'Faculty - Computer Basics', exp: '5 Years', photo: '/assests/teachersday.png' }
             ].map((faculty, index) => (
               <motion.div

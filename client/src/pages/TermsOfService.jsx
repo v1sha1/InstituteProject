@@ -30,7 +30,7 @@ const TermsOfService = () => {
                 Acceptance of Terms
               </h2>
               <p className="text-gray-600 leading-relaxed">
-                By accessing and using Shree Sai Computer Education's website and services, you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.
+                By accessing and using Shri Sai Computer Education's website and services, you accept and agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.
               </p>
             </div>
 
@@ -40,7 +40,7 @@ const TermsOfService = () => {
                 <Award className="w-6 h-6 text-blue-600 mr-3" />
                 Our Services
               </h2>
-              <p className="text-gray-600 mb-4">Shree Sai Computer Education provides the following services:</p>
+              <p className="text-gray-600 mb-4">Shri Sai Computer Education provides the following services:</p>
               <ul className="list-disc list-inside space-y-2 text-gray-600">
                 <li>Computer education courses (DCA, PGDCA, BCA, etc.)</li>
                 <li>Programming and web development training</li>
@@ -110,7 +110,7 @@ const TermsOfService = () => {
             <div className="bg-white rounded-2xl shadow-lg p-8">
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Limitation of Liability</h2>
               <p className="text-gray-600 leading-relaxed">
-                Shree Sai Computer Education shall not be liable for any indirect, incidental, special, or consequential damages arising from the use of our services. We are not responsible for any loss of data, business interruption, or any other damages resulting from the use or inability to use our services.
+                Shri Sai Computer Education shall not be liable for any indirect, incidental, special, or consequential damages arising from the use of our services. We are not responsible for any loss of data, business interruption, or any other damages resulting from the use or inability to use our services.
               </p>
             </div>
 
@@ -129,9 +129,9 @@ const TermsOfService = () => {
                 If you have any questions about these Terms of Service, please contact us:
               </p>
               <div className="space-y-2 text-gray-700">
-                <p><strong>Email:</strong> info@shreesaicomputer.com</p>
+                <p><strong>Email:</strong> shrisaicomputer234@gmail.com</p>
                 <p><strong>Phone:</strong> +91 9340099523</p>
-                <p><strong>Address:</strong> Shree Sai Computer Education, Bhaiyathan Road Surajpur, Infront of Shyam Bhandar, Chhattisgarh - 497229</p>
+                <p><strong>Address:</strong> Shri Sai Computer Education, Bhaiyathan Road Surajpur, Infront of Shyam Bhandar, Chhattisgarh - 497229</p>
               </div>
             </div>
           </div>

@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import api from '../utils/api';
 
+const GOOGLE_MAPS_RATING_URL = 'https://www.google.com/maps/place/Shri+Sai+Computer+Education/@23.2171875,82.8642376,818m/data=!3m1!1e3!4m18!1m9!3m8!1s0x3988559e9ea0dbb3:0xdf28f6404bfd43fd!2sShri+Sai+Computer+Education!8m2!3d23.2171875!4d82.8668125!9m1!1b1!16s%2Fg%2F11hz00tmgf!3m7!1s0x3988559e9ea0dbb3:0xdf28f6404bfd43fd!8m2!3d23.2171875!4d82.8668125!9m1!1b1!16s%2Fg%2F11hz00tmgf?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D';
+
 const Home = () => {
   const [notifications, setNotifications] = useState([]);
   const [events, setEvents] = useState([]);
@@ -67,12 +69,12 @@ const Home = () => {
       fees: '₹23,999/semester',
       bgImage: 'https://www.bing.com/th/id/OIP.DcZx8pkU1_pV9hvUWc6E-QHaF1?w=217&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3&r=0'
     },
-    {
-      name: 'Web Development',
-      duration: '6 Months',
-      fees: '₹12,000',
-      bgImage: 'https://th.bing.com/th/id/OIP.Jg35DTU8xEFi-BbUaql9CQHaEI?w=331&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3'
-    },
+    // {
+    //   name: 'Web Development',
+    //   duration: '6 Months',
+    //   fees: '₹12,000',
+    //   bgImage: 'https://th.bing.com/th/id/OIP.Jg35DTU8xEFi-BbUaql9CQHaEI?w=331&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3'
+    // },
   ];
 
   const testimonials = [
@@ -126,8 +128,8 @@ const Home = () => {
                   <span>ISO Certified Institute</span>
                 </motion.div>
 
-                <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                  <span className="gradient-text">Shree Sai</span>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+                  <span className="gradient-text">Shri Sai</span>
                   <br />
                   Computer Education
                 </h1>
@@ -157,19 +159,19 @@ const Home = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
-                className="grid grid-cols-3 gap-6 pt-8"
+                className="grid grid-cols-3 gap-3 sm:gap-6 pt-8"
               >
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">5000+</div>
-                  <div className="text-gray-600 text-sm">Students Trained</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-blue-600">5000+</div>
+                  <div className="text-gray-600 text-xs sm:text-sm">Students Trained</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">95%</div>
-                  <div className="text-gray-600 text-sm">Placement Rate</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-blue-600">95%</div>
+                  <div className="text-gray-600 text-xs sm:text-sm">Placement Rate</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">15+</div>
-                  <div className="text-gray-600 text-sm">Years Experience</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-blue-600">15+</div>
+                  <div className="text-gray-600 text-xs sm:text-sm">Years Experience</div>
                 </div>
               </motion.div>
             </motion.div>
@@ -216,7 +218,7 @@ const Home = () => {
           <div className="text-center mb-12">
             <h2 className="section-title">About Our Institute</h2>
             <p className="section-subtitle max-w-2xl mx-auto">
-              Shree Sai Computer Education has been a pioneer in providing quality computer education
+              Shri Sai Computer Education has been a pioneer in providing quality computer education
               for over 15 years, shaping the careers of thousands of students.
             </p>
           </div>
@@ -361,8 +363,15 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20"
+                className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20 hover:bg-white/20 transition-colors"
               >
+                <a
+                  href={GOOGLE_MAPS_RATING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block"
+                  title="Click to rate us on Google Maps"
+                >
                 <div className="flex items-center space-x-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
@@ -378,6 +387,8 @@ const Home = () => {
                     <div className="text-blue-200 text-sm">{testimonial.course}</div>
                   </div>
                 </div>
+                <p className="text-blue-300 text-xs mt-4 text-right">Rate us on Google Maps →</p>
+                </a>
               </motion.div>
             ))}
           </div>
@@ -484,7 +495,7 @@ const Home = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              'https://lh3.googleusercontent.com/grass-cs/ANxoTn0Q6LvmKc9tTVNPA32T2HMMsaNGeIOLefoPPKug9ikT91XImcq6dFfRWj0vxcme9tCZ_afxHRiD6HIkIL4p-u_O6AG4FgI7ZlffiKaUm5gLziMVBlOY6xTR8O8q-XkyJn-bMCZC=w449-h336-p-k-no',
+              'https://images.jdmagicbox.com/v2/comp/surajpur/m1/9999p7775.7775.240210063126.y6m1/catalogue/shree-sai-computer-education-wakeel-colony-surajpur-lsxcmwyyrw.jpg',
               '/assests/lab1.png',
               'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400',
               '/assests/classroom.png'
@@ -529,11 +540,14 @@ const Home = () => {
               viewport={{ once: true }}
               className="bg-white p-8 rounded-2xl shadow-lg text-center card-3d"
             >
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <MapPin className="w-8 h-8 text-blue-600" />
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Visit Us</h3>
-              <p className="text-gray-600 text-sm">Shree Sai Computer Education, Bhaiyathan Road Surajpur , Infront of Shyam Bhandar </p>
+              <a href={GOOGLE_MAPS_RATING_URL} target="_blank" rel="noopener noreferrer" className="block">
+                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <MapPin className="w-8 h-8 text-blue-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2">Visit Us</h3>
+                <p className="text-gray-600 text-sm">Shri Sai Computer Education, Bhaiyathan Road Surajpur , Infront of Shyam Bhandar </p>
+                <p className="text-blue-600 text-xs mt-3 font-medium">Open in Google Maps →</p>
+              </a>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -542,11 +556,14 @@ const Home = () => {
               transition={{ delay: 0.1 }}
               className="bg-white p-8 rounded-2xl shadow-lg text-center card-3d"
             >
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Phone className="w-8 h-8 text-blue-600" />
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Call Us</h3>
-              <p className="text-gray-600 text-sm">+91 93400 99523</p>
+              <a href="tel:+919340099523" className="block">
+                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Phone className="w-8 h-8 text-blue-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2">Call Us</h3>
+                <p className="text-gray-600 text-sm">+91 93400 99523</p>
+                <p className="text-blue-600 text-xs mt-3 font-medium">Tap to call →</p>
+              </a>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -555,11 +572,14 @@ const Home = () => {
               transition={{ delay: 0.2 }}
               className="bg-white p-8 rounded-2xl shadow-lg text-center card-3d"
             >
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Mail className="w-8 h-8 text-blue-600" />
-              </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Email Us</h3>
-              <p className="text-gray-600 text-sm">info@shreesaicomputer.com</p>
+              <a href="mailto:shrisaicomputer234@gmail.com" className="block">
+                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Mail className="w-8 h-8 text-blue-600" />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2">Email Us</h3>
+                <p className="text-gray-600 text-sm">shrisaicomputer234@gmail.com</p>
+                <p className="text-blue-600 text-xs mt-3 font-medium">Tap to email →</p>
+              </a>
             </motion.div>
           </div>
           <div className="text-center mt-10">

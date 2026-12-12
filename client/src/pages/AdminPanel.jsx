@@ -22,7 +22,8 @@ import {
   UserCheck,
   BarChart3,
   FileText,
-  Upload
+  Upload,
+  MessageSquare
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../utils/api';
@@ -50,6 +51,7 @@ const AdminPanel = () => {
     email: ''
   });
   const [contacts, setContacts] = useState([]);
+  const [enquiries, setEnquiries] = useState([]);
   const [showStudentModal, setShowStudentModal] = useState(false);
   const [editingStudent, setEditingStudent] = useState(null);
   // New feature states
@@ -161,6 +163,9 @@ const AdminPanel = () => {
     }
     if (activeTab === 'contact') {
       fetchContacts();
+    }
+    if (activeTab === 'enquiries') {
+      fetchEnquiries();
     }
     if (activeTab === 'results') {
       fetchResults();
@@ -420,6 +425,57 @@ const AdminPanel = () => {
       }
     } catch (error) {
       toast.error('Failed to delete contact');
+    }
+  };
+
+  const fetchEnquiries = async () => {
+    try {
+      const response = await api.get('/enquiries');
+      if (response.data.success) {
+        setEnquiries(response.data.data);
+      }
+    } catch (error) {
+      console.error('Failed to fetch enquiries:', error);
+      toast.error('Failed to fetch enquiries');
+    }
+  };
+
+  const updateEnquiryStatus = async (enquiryId, status) => {
+    try {
+      const response = await api.put(`/enquiries/${enquiryId}`, { status });
+      if (response.data.success) {
+        toast.success('Enquiry status updated');
+        fetchEnquiries();
+      }
+    } catch (error) {
+      toast.error('Failed to update enquiry status');
+    }
+  };
+
+  const deleteEnquiry = async (enquiryId) => {
+    if (!window.confirm('Are you sure you want to delete this enquiry?')) return;
+
+    try {
+      const response = await api.delete(`/enquiries/${enquiryId}`);
+      if (response.data.success) {
+        toast.success('Enquiry deleted successfully');
+        fetchEnquiries();
+      }
+    } catch (error) {
+      toast.error('Failed to delete enquiry');
+    }
+  };
+
+  const getEnquiryTypeBadge = (type) => {
+    switch (type) {
+      case 'student_enquiry':
+        return { label: 'Student Enquiry', class: 'bg-blue-100 text-blue-700' };
+      case 'job_enquiry':
+        return { label: 'Job Enquiry', class: 'bg-green-100 text-green-700' };
+      case 'cpny_enquiry':
+        return { label: 'Company Enquiry', class: 'bg-purple-100 text-purple-700' };
+      default:
+        return { label: type, class: 'bg-gray-100 text-gray-700' };
     }
   };
 
@@ -928,14 +984,14 @@ const AdminPanel = () => {
       {/* Header */}
       <div className="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold mb-2">Admin Panel</h1>
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <h1 className="text-2xl sm:text-3xl font-bold mb-2">Admin Panel</h1>
               <p className="text-gray-300">Manage institute operations</p>
             </div>
             <button
               onClick={handleLogout}
-              className="flex items-center space-x-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition-colors"
+              className="flex items-center space-x-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition-colors flex-shrink-0"
             >
               <LogOut className="w-5 h-5" />
               <span>Logout</span>
@@ -949,7 +1005,7 @@ const AdminPanel = () => {
           {/* Sidebar */}
           <div className="lg:col-span-1">
             <div className="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
-              <nav className="space-y-2">
+              <nav className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-1 px-1">
                 {[
                   { id: 'dashboard', icon: LayoutDashboard, label: 'Dashboard' },
                   { id: 'students', icon: Users, label: 'Students' },
@@ -964,6 +1020,7 @@ const AdminPanel = () => {
                   { id: 'events', icon: Calendar, label: 'Events' },
                   { id: 'event-registrations', icon: Users, label: 'Event Registrations' },
                   { id: 'contact', icon: Mail, label: 'Contact Messages' },
+                  { id: 'enquiries', icon: MessageSquare, label: 'Enquiries' },
                   { id: 'gallery', icon: Image, label: 'Gallery' },
                   { id: 'analytics', icon: BarChart3, label: 'Analytics' },
                   { id: 'settings', icon: Settings, label: 'Settings' }
@@ -971,7 +1028,7 @@ const AdminPanel = () => {
                   <button
                     key={item.id}
                     onClick={() => setActiveTab(item.id)}
-                    className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-colors ${
+                    className={`flex-shrink-0 lg:flex-shrink lg:w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-colors whitespace-nowrap ${
                       activeTab === item.id 
                         ? 'bg-blue-600 text-white' 
                         : 'text-gray-700 hover:bg-gray-100'
@@ -1466,6 +1523,76 @@ const AdminPanel = () => {
               </motion.div>
             )}
 
+            {/* Enquiries Tab */}
+            {activeTab === 'enquiries' && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white rounded-2xl shadow-lg p-6"
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-xl font-bold text-gray-900">Enquiries</h3>
+                  <span className="text-sm text-gray-500">{enquiries.length} total</span>
+                </div>
+                {enquiries.length > 0 ? (
+                  <div className="space-y-4">
+                    {enquiries.map((enquiry) => {
+                      const badge = getEnquiryTypeBadge(enquiry.type);
+                      return (
+                        <div key={enquiry._id} className="p-4 bg-blue-50 rounded-xl border border-blue-200">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <div className="flex items-center space-x-2 mb-1">
+                                <h5 className="font-semibold text-gray-900">{enquiry.name}</h5>
+                                <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${badge.class}`}>
+                                  {badge.label}
+                                </span>
+                              </div>
+                              <p className="text-sm text-gray-600">Email: {enquiry.email}</p>
+                              <p className="text-sm text-gray-600">Phone: {enquiry.phone}</p>
+                              {enquiry.course && <p className="text-sm text-gray-600">Course: {enquiry.course}</p>}
+                              {enquiry.position && <p className="text-sm text-gray-600">Position: {enquiry.position}</p>}
+                              {enquiry.companyName && <p className="text-sm text-gray-600">Company: {enquiry.companyName}</p>}
+                              <p className="text-sm text-gray-700 mt-2 bg-white p-2 rounded">{enquiry.message}</p>
+                              <p className="text-xs text-gray-500 mt-2">
+                                Received: {new Date(enquiry.createdAt).toLocaleDateString()} at {new Date(enquiry.createdAt).toLocaleTimeString()}
+                              </p>
+                            </div>
+                            <div className="flex flex-col items-end space-y-2 ml-4">
+                              <select
+                                value={enquiry.status}
+                                onChange={(e) => updateEnquiryStatus(enquiry._id, e.target.value)}
+                                className={`px-2 py-1 rounded-full text-xs capitalize border-0 ${
+                                  enquiry.status === 'pending'
+                                    ? 'bg-yellow-100 text-yellow-700'
+                                    : enquiry.status === 'contacted'
+                                    ? 'bg-blue-100 text-blue-700'
+                                    : 'bg-green-100 text-green-700'
+                                }`}
+                              >
+                                <option value="pending">Pending</option>
+                                <option value="contacted">Contacted</option>
+                                <option value="resolved">Resolved</option>
+                              </select>
+                              <button
+                                onClick={() => deleteEnquiry(enquiry._id)}
+                                className="p-2 hover:bg-red-100 rounded-lg transition-colors"
+                                title="Delete"
+                              >
+                                <Trash2 className="w-4 h-4 text-red-600" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-gray-600 text-center py-8">No enquiries yet</p>
+                )}
+              </motion.div>
+            )}
+
             {/* Gallery Tab */}
             {activeTab === 'gallery' && (
               <motion.div
@@ -1497,7 +1624,6 @@ const AdminPanel = () => {
                             alt={item.title}
                             className="w-full h-full object-cover"
                             referrerPolicy="no-referrer"
-                            crossOrigin="anonymous"
                             onError={(e) => {
                               e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" fill="%23f3f4f6"/%3E%3Ctext x="50" y="50" text-anchor="middle" dy=".3em" font-size="12" fill="%239ca3af"%3EImage Error%3C/text%3E%3C/svg%3E';
                             }}
@@ -1854,7 +1980,7 @@ const AdminPanel = () => {
                     <label className="block text-sm font-medium text-gray-700 mb-2">Institute Name</label>
                     <input
                       type="text"
-                      defaultValue="Shree Sai Computer Education"
+                      defaultValue="Shri Sai Computer Education"
                       className="input-field"
                     />
                   </div>
@@ -1862,7 +1988,7 @@ const AdminPanel = () => {
                     <label className="block text-sm font-medium text-gray-700 mb-2">Contact Email</label>
                     <input
                       type="email"
-                      defaultValue="mmci1985@gmail.com"
+                      defaultValue="shrisaicomputer234@gmail.com"
                       className="input-field"
                     />
                   </div>
@@ -1885,7 +2011,7 @@ const AdminPanel = () => {
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">Popup Message</label>
                     <textarea
-                      defaultValue="Join Shree Sai Computer Education and build your career in IT. Limited seats available for the 2024-25 batch!"
+                      defaultValue="Join Shri Sai Computer Education and build your career in IT. Limited seats available for the 2026-27 batch!"
                       className="input-field"
                       rows="3"
                     />

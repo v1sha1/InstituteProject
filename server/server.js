@@ -38,6 +38,7 @@ app.use('/api/upload', require('./routes/uploads'));
 app.use('/api/certificates', require('./routes/certificates'));
 app.use('/api/analytics', require('./routes/analytics'));
 app.use('/api/important-dates', require('./routes/importantDates'));
+app.use('/api/enquiries', require('./routes/enquiries'));
 
 // Error Handling Middleware
 app.use((err, req, res, next) => {

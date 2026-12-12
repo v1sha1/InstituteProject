@@ -7,7 +7,7 @@ const Popup = () => {
   const [showPopup, setShowPopup] = useState(false);
   const [settings, setSettings] = useState({
     heading: 'Admissions Open - Register Now',
-    message: 'Join Shree Sai Computer Education and build your career in IT. Limited seats available for the 2024-25 batch!',
+    message: 'Join Shri Sai Computer Education and build your career in IT. Limited seats available for the 2026-27 batch!',
     enabled: true,
     interval: 5
   });
@@ -68,7 +68,7 @@ const Popup = () => {
             </div>
             <div>
               <h3 className="text-xl font-bold">{settings.heading}</h3>
-              <p className="text-blue-100 text-sm">Shree Sai Computer Education</p>
+              <p className="text-blue-100 text-sm">Shri Sai Computer Education</p>
             </div>
           </div>
         </div>

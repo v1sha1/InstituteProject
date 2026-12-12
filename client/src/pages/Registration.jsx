@@ -115,7 +115,7 @@ const Registration = () => {
           >
             <h1 className="text-4xl font-bold mb-4">Student Registration</h1>
             <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-              Fill in your details to submit your admission application to Shree Sai Computer Education
+              Fill in your details to submit your admission application to Shri Sai Computer Education
             </p>
           </motion.div>
         </div>
@@ -291,7 +291,7 @@ const Registration = () => {
                     required
                   />
                   <label htmlFor="terms" className="text-sm text-gray-600">
-                    I agree to the terms and conditions and privacy policy of Shree Sai Computer Education
+                    I agree to the terms and conditions and privacy policy of Shri Sai Computer Education
                   </label>
                 </div>
 

@@ -45,15 +45,15 @@ const Admission = () => {
   ];
 
   const feeStructure = [
-    { course: 'DCA', total: 13999, registration: 5000, first: 4500, second: 4500 },
-    { course: 'PGDCA', total: 15999, registration: 7000, first: 4500, second: 4500 },
-    { course: 'BCA', total: 22999, registration: 10000, first: 6500, second: 6500 },
+    { course: 'DCA', total: 13999, registration: 5000, first: 4500, second: 4499 },
+    { course: 'PGDCA', total: 15999, registration: 7000, first: 4500, second: 4499 },
+    { course: 'BCA', total: 23999, registration: 10000, first: 7000, second: 6999 },
     // { course: 'B.Sc', total: 50000, registration: 5000, first: 22500, second: 22500 },
     // { course: 'M.Sc', total: 60000, registration: 6000, first: 27000, second: 27000 },
     // { course: 'ADCA', total: 12000, registration: 1500, first: 5250, second: 5250 },
-    { course: 'Tally', total: 5999, registration: 3000, first: 1500, second: 1500 },
-    { course: 'AI', total: 7999, registration: 3500, first: 2250, second: 2250 },
-    { course: 'Web Development', total: 5999, registration: 3000, first: 1500, second: 1500 },
+    { course: 'Tally', total: 5999, registration: 3000, first: 1500, second: 1499 },
+    // { course: 'AI', total: 7999, registration: 3500, first: 2250, second: 2250 },
+    // { course: 'Web Development', total: 5999, registration: 3000, first: 1500, second: 1500 },
     // { course: 'Graphic Design', total: 8000, registration: 1000, first: 3500, second: 3500 }
   ];
 
@@ -67,7 +67,7 @@ const Admission = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <h1 className="text-5xl font-bold mb-4">Admission Process</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Admission Process</h1>
             <p className="text-xl text-blue-100 max-w-2xl mx-auto">
               Simple and transparent admission process to start your journey with us
             </p>

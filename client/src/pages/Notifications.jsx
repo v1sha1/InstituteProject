@@ -73,7 +73,7 @@ const Notifications = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <h1 className="text-5xl font-bold mb-4">Notifications</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Notifications</h1>
             <p className="text-xl text-blue-100 max-w-2xl mx-auto">
               Stay updated with the latest announcements and important information
             </p>
@@ -98,22 +98,22 @@ const Notifications = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className={`bg-white p-6 rounded-2xl shadow-lg border-l-4 ${getColor(notification.type)} card-3d`}
+                  className={`bg-white p-4 sm:p-6 rounded-2xl shadow-lg border-l-4 ${getColor(notification.type)} card-3d`}
                 >
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-start space-x-4">
-                      <div className={`p-3 rounded-xl ${getColor(notification.type)}`}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start space-x-3 sm:space-x-4 min-w-0">
+                      <div className={`p-3 rounded-xl flex-shrink-0 ${getColor(notification.type)}`}>
                         {getIcon(notification.type)}
                       </div>
-                      <div className="flex-1">
-                        <div className="flex items-center space-x-3 mb-2">
-                          <h3 className="text-xl font-bold text-gray-900">{notification.title}</h3>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-2">
+                          <h3 className="text-lg sm:text-xl font-bold text-gray-900">{notification.title}</h3>
                           <span className={`px-2 py-1 rounded-full text-xs font-medium ${getPriorityBadge(notification.priority)}`}>
                             {notification.priority}
                           </span>
                         </div>
                         <p className="text-gray-600 mb-4">{notification.message}</p>
-                        <div className="flex items-center space-x-4 text-sm text-gray-500">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500">
                           <span className="flex items-center space-x-1">
                             <Calendar className="w-4 h-4" />
                             <span>{new Date(notification.createdAt).toLocaleDateString()}</span>

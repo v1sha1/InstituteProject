@@ -45,12 +45,12 @@ const Contact = () => {
   };
 
   const instituteLocation = {
-    address: 'Shree Sai Computer Education, Bhaiyathan Road Surajpur',
+    address: 'Shri Sai Computer Education, Bhaiyathan Road Surajpur',
     city: 'Infront of Shyam Bhandar',
     state: 'Chhattisgarh',
     pincode: '497229',
     phone: '+91 9340099523',
-    email: 'info@shreesaicomputer.com'
+    email: 'shrisaicomputer234@gmail.com'
   };
 
   // 1. Google Maps Open karne ka sahi dynamic method (Template Literal ${coords} ke sath)
@@ -75,7 +75,7 @@ const Contact = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <h1 className="text-5xl font-bold mb-4">Contact Us</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Contact Us</h1>
             <p className="text-xl text-blue-100 max-w-2xl mx-auto">
               Get in touch with us for any queries or information
             </p>
@@ -182,10 +182,10 @@ const Contact = () => {
                   allowFullScreen=""
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Shree Sai Computer Education Location"
+                  title="Shri Sai Computer Education Location"
                 ></iframe>
               </div>
-              <div className="flex space-x-4">
+              <div className="flex flex-col sm:flex-row gap-4">
                 <button
                   onClick={openGoogleMaps}
                   className="flex-1 btn-primary flex items-center justify-center space-x-2"

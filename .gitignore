@@ -43,3 +43,4 @@ Thumbs.db
 
 # Local MongoDB data
 .mongodb_data/
+.mongodb_data_8/

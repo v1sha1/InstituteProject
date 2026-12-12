@@ -49,7 +49,7 @@ const Gallery = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <h1 className="text-5xl font-bold mb-4">Gallery</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">Gallery</h1>
             <p className="text-xl text-blue-100 max-w-2xl mx-auto">
               Explore our institute facilities, events, and achievements through our photo gallery
             </p>
@@ -109,7 +109,6 @@ const Gallery = () => {
                         alt={item.title}
                         className="w-full h-full object-cover"
                         referrerPolicy="no-referrer"
-                        crossOrigin="anonymous"
                         onLoad={() => {
                           setLoadedImages(prev => ({ ...prev, [item._id]: true }));
                         }}

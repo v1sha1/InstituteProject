@@ -74,14 +74,14 @@ const TeacherDashboard = () => {
       {/* Header */}
       <div className="bg-gradient-to-br from-green-900 to-green-700 text-white py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold mb-2">Welcome, {teacher.name}!</h1>
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <h1 className="text-2xl sm:text-3xl font-bold mb-2 truncate">Welcome, {teacher.name}!</h1>
               <p className="text-green-100">Teacher Dashboard</p>
             </div>
             <button
               onClick={handleLogout}
-              className="flex items-center space-x-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition-colors"
+              className="flex items-center space-x-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition-colors flex-shrink-0"
             >
               <LogOut className="w-5 h-5" />
               <span>Logout</span>

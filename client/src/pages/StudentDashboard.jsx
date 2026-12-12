@@ -77,14 +77,14 @@ const StudentDashboard = () => {
       {/* Header */}
       <div className="bg-gradient-to-br from-blue-900 to-blue-700 text-white py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold mb-2">Welcome, {student.name}!</h1>
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <h1 className="text-2xl sm:text-3xl font-bold mb-2 truncate">Welcome, {student.name}!</h1>
               <p className="text-blue-100">Student Dashboard</p>
             </div>
             <button
               onClick={handleLogout}
-              className="flex items-center space-x-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition-colors"
+              className="flex items-center space-x-2 bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition-colors flex-shrink-0"
             >
               <LogOut className="w-5 h-5" />
               <span>Logout</span>
@@ -270,9 +270,9 @@ const StudentDashboard = () => {
                     {attendance.map((record, index) => (
                       <div
                         key={index}
-                        className="flex items-center justify-between p-4 bg-gray-50 rounded-xl"
+                        className="flex items-center justify-between gap-3 p-4 bg-gray-50 rounded-xl"
                       >
-                        <div className="flex items-center space-x-4">
+                        <div className="flex items-center space-x-4 min-w-0">
                           {record.status === 'present' ? (
                             <CheckCircle className="w-5 h-5 text-green-600" />
                           ) : record.status === 'absent' ? (
@@ -346,9 +346,9 @@ const StudentDashboard = () => {
                           {fee.installments.map((installment, index) => (
                             <div
                               key={index}
-                              className="flex items-center justify-between p-4 bg-gray-50 rounded-xl"
+                              className="flex items-center justify-between gap-3 p-4 bg-gray-50 rounded-xl"
                             >
-                              <div>
+                              <div className="min-w-0">
                                 <p className="font-medium text-gray-900">Installment {index + 1}</p>
                                 <p className="text-sm text-gray-600">
                                   Due: {new Date(installment.dueDate).toLocaleDateString()}

@@ -23,6 +23,7 @@ const Navbar = () => {
     { name: 'Notifications', path: '/notifications' },
     { name: 'Events', path: '/events' },
     { name: 'Gallery', path: '/gallery' },
+    { name: 'Enquiry', path: '/enquiry' },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -44,7 +45,7 @@ const Navbar = () => {
               <GraduationCap className="w-7 h-7 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-blue-900 leading-tight">Shree Sai</h1>
+              <h1 className="text-xl font-bold text-blue-900 leading-tight">Shri Sai</h1>
               <p className="text-xs text-blue-600 font-medium">Computer Education</p>
             </div>
           </Link>

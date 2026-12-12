@@ -14,7 +14,7 @@ const Footer = () => {
                 <GraduationCap className="w-7 h-7" />
               </div>
               <div>
-                <h3 className="text-xl font-bold">Shree Sai</h3>
+                <h3 className="text-xl font-bold">Shri Sai</h3>
                 <p className="text-sm text-blue-200">Computer Education</p>
               </div>
             </div>
@@ -118,7 +118,7 @@ const Footer = () => {
               <li className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-blue-300 mt-0.5 flex-shrink-0" />
                 <span className="text-blue-100 text-sm">
-                  Shree Sai Computer Education,<br />
+                  Shri Sai Computer Education,<br />
                   Bhaiyathan Road Surajpur,<br />
                   Infront of Shyam Bhandar,<br />
                   Chhattisgarh - 497229
@@ -130,7 +130,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-blue-300 flex-shrink-0" />
-                <span className="text-blue-100 text-sm">info@shreesaicomputer.com</span>
+                <span className="text-blue-100 text-sm">shrisaicomputer234@gmail.com</span>
               </li>
             </ul>
           </div>
@@ -142,7 +142,7 @@ const Footer = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-blue-200 text-sm">
-              © 2026 Shree Sai Computer Education. All rights reserved.
+              © 2026 Shri Sai Computer Education. All rights reserved.
             </p>
             <div className="flex space-x-6 text-sm">
               <Link to="/privacy-policy" className="text-blue-200 hover:text-white transition-colors">
